@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from src import shared_actions
 from src.constants import DateFormat
 
+from src.journal_portal.journal_portal_pages import main_page
 from src.journal_portal.journal_portal_pages.journal_marks import journal_marks_page
 from src.journal_portal.journal_portal_pages.journal_marks import grading_modal
 
@@ -24,7 +25,6 @@ def try_grade_student(
         f"Grading student {student_name} in class {class_name} for date {date.date.strftime(DateFormat.dd_mm_yyyy)} with mark {mark}."
     )
 
-    journal_marks_page.select_class(class_name, page)
     journal_marks_page.select_month(date.date.month, page)
 
     students = journal_marks_page.get_students(page)
@@ -51,7 +51,7 @@ def try_grade_student(
 
         lesson_btn.lesson_button.click()
         shared_actions.wait_network_idle(page)
-        shared_actions.wait(page, 1000)
+        shared_actions.wait(page, 500)
 
         grading_modal.open_lesson_grading_tab(page)
         mark_buttons = grading_modal.get_mark_buttons(page)
@@ -65,7 +65,7 @@ def try_grade_student(
 
         mark_button.button.click()
         shared_actions.wait_network_idle(page)
-        shared_actions.wait(page, 1000)
+        shared_actions.wait(page, 500)
 
         logger.info(
             f"Graded student {student_name} with mark {mark} for date {date.date.strftime(DateFormat.dd_mm_yyyy)}."
@@ -165,6 +165,9 @@ def parse_args(args: dict | None):
 
 def execute(args: dict | None, page: Page) -> None:
     argsObj = parse_args(args)
+    
+    main_page.go_to_journal_marks(page)
+    
     grade_list_of_students(
         class_name=argsObj.class_name,
         students=[

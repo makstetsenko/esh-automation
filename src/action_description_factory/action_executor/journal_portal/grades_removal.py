@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from src import shared_actions
 from src.constants import DateFormat
+from src.journal_portal.journal_portal_pages import main_page
 from src.journal_portal.journal_portal_pages.journal_marks import journal_marks_page
 from src.journal_portal.journal_portal_pages.journal_marks.journal_marks_page import JournalDate
 from src.journal_portal.journal_portal_pages.journal_marks import grading_modal
@@ -19,7 +20,6 @@ def remove_grade_from_student(class_name: str, student_name: str, date: JournalD
     Remove grade from a student for a specific lesson date.
     """
 
-    journal_marks_page.select_class(class_name, page)
     journal_marks_page.select_month(date.date.month, page)
 
     students = journal_marks_page.get_students(page)
@@ -99,7 +99,7 @@ def remove_grade_from_student_batch(
 
 class Args(BaseModel):
     class_name: str
-    student_name: str
+    student_names: list[str]
     date_from: datetime.date
     date_to: datetime.date
 
@@ -113,10 +113,14 @@ def parse_args(args: dict | None):
 
 def execute(args: dict | None, page: Page) -> None:
     argsObj = parse_args(args)
-    remove_grade_from_student_batch(
-        class_name=argsObj.class_name,
-        student_name=argsObj.student_name,
-        date_from=argsObj.date_from,
-        date_to=argsObj.date_to,
-        page=page,
-    )
+    
+    main_page.go_to_journal_marks(page)
+    
+    for student_name in argsObj.student_names:
+        remove_grade_from_student_batch(
+            class_name=argsObj.class_name,
+            student_name=student_name,
+            date_from=argsObj.date_from,
+            date_to=argsObj.date_to,
+            page=page,
+        )

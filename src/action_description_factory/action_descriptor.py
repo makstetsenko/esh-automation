@@ -36,6 +36,8 @@ class ActionName(StrEnum):
     ADMIN__INDIVIDUAL_PLAN__SET_UP_SUBJECTS = "admin__individual_plan__set_up_subjects"
     ADMIN__INDIVIDUAL_PLAN__SET_UP_SCHEDULE = "admin__individual_plan__set_up_schedule"
     ###
+    
+    ADMIN__CALENDAR_REMOVE_DAYS = "admin__calendar_remove_days"
     ### END OF ADMIN ACTIONS
 
     ### JOURNAL ACTIONS ###

@@ -16,6 +16,9 @@ PARSE_ARGS_MAP = {
     ActionName.ADMIN__INDIVIDUAL_PLAN__SET_UP_ALARM_SCHEDULE: admin_portal.student_individual_plan_set_up_alarm_schedule_executor.parse_args,
     ActionName.ADMIN__INDIVIDUAL_PLAN__SET_UP_SUBJECTS: admin_portal.student_individual_plan_set_up_subjects_executor.parse_args,
     ActionName.ADMIN__INDIVIDUAL_PLAN__SET_UP_SCHEDULE: admin_portal.student_individual_plan_set_up_schedule_executor.parse_args,
+    ActionName.ADMIN__CALENDAR_REMOVE_DAYS: admin_portal.admin__calendar_remove_days_executor.parse_args,
+
+
     ActionName.JOURNAL__GRADING__GRADE_STUDENTS: journal_portal.grade_students.parse_args,
     ActionName.JOURNAL__GRADING__REMOVE_GRADES_FROM_STUDENTS: journal_portal.grades_removal.parse_args,
     ActionName.JOURNAL__SCHEDULE__MARK_LESSONS_AS_ONLINE: journal_portal.mark_lessons_as_online.parse_args,
